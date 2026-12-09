@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Text Mining & Sentiment Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Text Mining & Sentiment Analysis</h1>
+
+    <p>Upload your customer reviews dataset</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" accept=".csv" required>
+
+        <button type="submit">Analyze Reviews</button>
+
+    </form>
+
+
+    {% if results %}
+
+    <h2>Analysis Results</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Reviews</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card positive">
+            <h3>Positive</h3>
+            <h2>{{ positive }}</h2>
+        </div>
+
+        <div class="card negative">
+            <h3>Negative</h3>
+            <h2>{{ negative }}</h2>
+        </div>
+
+        <div class="card neutral">
+            <h3>Neutral</h3>
+            <h2>{{ neutral }}</h2>
+        </div>
+
+    </div>
+
+
+    <h2>Word Frequency</h2>
+
+    <table>
+
+        <tr>
+            <th>Word</th>
+            <th>Frequency</th>
+        </tr>
+
+        {% for word, count in words %}
+
+        <tr>
+            <td>{{ word }}</td>
+            <td>{{ count }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <h2>TF-IDF Analysis</h2>
+
+    <table>
+
+        <tr>
+            <th>Word</th>
+            <th>TF-IDF Score</th>
+        </tr>
+
+        {% for word, score in tfidf %}
+
+        <tr>
+            <td>{{ word }}</td>
+            <td>{{ "%.4f"|format(score) }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <h2>Review Sentiment Predictions</h2>
+
+    <div class="table-container">
+
+        {{ tables|safe }}
+
+    </div>
+
+
+    <a href="/download" class="download">
+
+        Download Processed CSV
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
